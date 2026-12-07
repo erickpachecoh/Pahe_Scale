@@ -1,15 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Inicio · Agencia tecnológica -->
   <url>
     <loc>https://pahescale.com/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://pahescale.com/Pahe_Scale.png</image:loc>
-      <image:title>Pahe Scale — Agencia tecnológica de tarjetas NFC, web, automatización, datos e IA</image:title>
-      <image:caption>Pahe Scale — Soluciones tecnológicas para PyMEs, marcas y empresas en LATAM, Norteamérica y Europa</image:caption>
+      <image:title>Pahe Scale — Agencia tecnológica de tarjetas NFC, web, automatización, datos e IA en LATAM</image:title>
+      <image:caption>Pahe Scale — Soluciones tecnológicas a medida para PyMEs, marcas y emprendedores</image:caption>
     </image:image>
   </url>
+
+  <!-- Diagnóstico gratuito -->
+  <url>
+    <loc>https://pahescale.com/diagnostico.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pahescale.com/og-diagnostico.jpg</image:loc>
+      <image:title>Diagnóstico gratuito de negocio digital — Pahe Scale</image:title>
+      <image:caption>Cuestionario de 3 minutos para identificar la solución tecnológica adecuada</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Tienda · Personas -->
+  <url>
+    <loc>https://pahescale.com/tienda.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://pahescale.com/img/tienda/gorras/coleccion.jpg</image:loc>
+      <image:title>Gorras bordadas Pahe Scale — Rosa Ballerina, Azul Navy, Blurple, Beige</image:title>
+      <image:caption>Gorras unisex bordadas con diseños de cohete, destellos, rayo y estrella fugaz</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://pahescale.com/img/tienda/hoodies/coleccion.jpg</image:loc>
+      <image:title>Hoodies bordados Pahe Scale — 4 diseños unisex</image:title>
+      <image:caption>Hoodies unisex con bordado artesanal en 4 colores</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://pahescale.com/img/tienda/camisetas/coleccion.jpg</image:loc>
+      <image:title>Camisetas básicas bordadas Pahe Scale — Unisex S a XL</image:title>
+      <image:caption>Camisetas básicas unicolor con bordado minimalista</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://pahescale.com/img/tienda/medias/coleccion.jpg</image:loc>
+      <image:title>Medias bordadas Pahe Scale — 4 diseños unisex</image:title>
+      <image:caption>Medias con bordado artesanal en 4 colores</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Tienda · Mascotas -->
+  <url>
+    <loc>https://pahescale.com/tienda-mascotas.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://pahescale.com/img/tienda/mascotas/hoodies/coleccion.jpg</image:loc>
+      <image:title>Hoodies bordados para mascotas Pahe Scale — 4 colores</image:title>
+      <image:caption>Hoodies para perros y gatos con bordado artesanal en Rosa Ballerina, Azul Navy, Blurple y Beige</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://pahescale.com/img/tienda/mascotas/panioletas/coleccion.jpg</image:loc>
+      <image:title>Pañoletas bordadas para mascotas Pahe Scale — 4 colores</image:title>
+      <image:caption>Pañoletas para perros y gatos con bordado artesanal en 4 colores</image:caption>
+    </image:image>
+  </url>
+
 </urlset>
