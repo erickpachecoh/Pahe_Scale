@@ -59,9 +59,9 @@ exports.handler = async function (event) {
     return { statusCode: 500, body: JSON.stringify({ error: "Configuración del servidor incompleta" }) };
   }
 
-  // Modelo: gemini-2.5-flash-lite (elegido por el usuario)
+  // Modelo: gemini-2.0-flash (elegido por el usuario)
   // Alternativas válidas: gemini-2.0-flash, gemini-1.5-flash
-  const MODEL = "gemini-2.5-flash-lite";
+  const MODEL = "gemini-2.0-flash";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${apiKey}`;
 
   const geminiPayload = {
