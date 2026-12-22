@@ -2,22 +2,22 @@
 // Proxy seguro para Gemini API. La API key vive en Netlify env vars.
 // Verificación opcional de reCAPTCHA v3 si REQUIRE_RECAPTCHA=true.
 
-exports.handler = async function (event) {
-  if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: JSON.stringify({ error: "Método no permitido" }) };
+export default async (req) => {
+  if (req.method !== "POST") {
+    return Response.json({ error: "Método no permitido" }, { status: 405 });
   }
 
   let payload;
   try {
-    payload = JSON.parse(event.body || "{}");
+    payload = JSON.parse((await req.text()) || "{}") || {};
   } catch (e) {
-    return { statusCode: 400, body: JSON.stringify({ error: "JSON inválido" }) };
+    return Response.json({ error: "JSON inválido" }, { status: 400 });
   }
 
   const { systemPrompt, userMessage, isJson, recaptchaToken } = payload;
 
   if (!userMessage || typeof userMessage !== "string") {
-    return { statusCode: 400, body: JSON.stringify({ error: "userMessage requerido" }) };
+    return Response.json({ error: "userMessage requerido" }, { status: 400 });
   }
 
   // === Verificación opcional de reCAPTCHA v3 ===
@@ -26,7 +26,7 @@ exports.handler = async function (event) {
 
   if (REQUIRE_RECAPTCHA && RECAPTCHA_SECRET) {
     if (!recaptchaToken) {
-      return { statusCode: 400, body: JSON.stringify({ error: "Token reCAPTCHA requerido" }) };
+      return Response.json({ error: "Token reCAPTCHA requerido" }, { status: 400 });
     }
     try {
       const params = new URLSearchParams();
@@ -41,14 +41,14 @@ exports.handler = async function (event) {
       const verifyData = await verifyRes.json();
 
       if (!verifyData.success) {
-        return { statusCode: 403, body: JSON.stringify({ error: "Verificación reCAPTCHA fallida", codes: verifyData["error-codes"] }) };
+        return Response.json({ error: "Verificación reCAPTCHA fallida", codes: verifyData["error-codes"] }, { status: 403 });
       }
       if (verifyData.score !== undefined && verifyData.score < 0.5) {
-        return { statusCode: 403, body: JSON.stringify({ error: "Score reCAPTCHA bajo", score: verifyData.score }) };
+        return Response.json({ error: "Score reCAPTCHA bajo", score: verifyData.score }, { status: 403 });
       }
     } catch (err) {
       console.error("reCAPTCHA verify error:", err);
-      return { statusCode: 500, body: JSON.stringify({ error: "No se pudo verificar reCAPTCHA" }) };
+      return Response.json({ error: "No se pudo verificar reCAPTCHA" }, { status: 500 });
     }
   }
 
@@ -56,13 +56,16 @@ exports.handler = async function (event) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     console.error("GEMINI_API_KEY no configurada en Netlify");
-    return { statusCode: 500, body: JSON.stringify({ error: "Configuración del servidor incompleta" }) };
+    return Response.json({ error: "Configuración del servidor incompleta" }, { status: 500 });
   }
 
-  // Modelo: gemini-2.0-flash (elegido por el usuario)
-  // Alternativas válidas: gemini-2.0-flash, gemini-1.5-flash
-  const MODEL = "gemini-2.0-flash";
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${apiKey}`;
+  // Google retiró gemini-2.0-flash el 1 de junio de 2026.
+  // Este modelo funciona con key propia y con Netlify AI Gateway.
+  const MODEL = "gemini-3.5-flash-lite";
+  // Con AI Gateway, Netlify define GOOGLE_GEMINI_BASE_URL junto con la key.
+  // Con una key propia, la variable no existe y se llama directo a Google.
+  const baseUrl = (process.env.GOOGLE_GEMINI_BASE_URL || "https://generativelanguage.googleapis.com").replace(/\/$/, "");
+  const url = `${baseUrl}/v1beta/models/${MODEL}:generateContent`;
 
   const geminiPayload = {
     ...(systemPrompt && { systemInstruction: { parts: [{ text: systemPrompt }] } }),
@@ -70,8 +73,7 @@ exports.handler = async function (event) {
       { role: "user", parts: [{ text: userMessage }] }
     ],
     generationConfig: {
-      temperature: 0.7,
-      maxOutputTokens: 1000,
+      maxOutputTokens: 4096, // incluye los tokens de razonamiento del modelo
       ...(isJson && { responseMimeType: "application/json" })
     }
   };
@@ -79,7 +81,7 @@ exports.handler = async function (event) {
   try {
     const response = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify(geminiPayload)
     });
 
@@ -87,23 +89,22 @@ exports.handler = async function (event) {
 
     if (!response.ok) {
       console.error("Gemini error:", data);
-      return {
-        statusCode: response.status,
-        body: JSON.stringify({ error: data.error?.message || "Error en Gemini" })
-      };
+      return Response.json(
+        { error: data.error?.message || "Error en Gemini" },
+        { status: response.status }
+      );
     }
 
-    const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    return {
-      statusCode: 200,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reply: replyText })
-    };
+    const replyText = (data.candidates?.[0]?.content?.parts || [])
+      .filter((part) => part.text && !part.thought)
+      .map((part) => part.text)
+      .join("");
+    return Response.json({ reply: replyText });
   } catch (error) {
     console.error("Fetch error:", error);
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: "Error interno del servidor", details: error.message })
-    };
+    return Response.json(
+      { error: "Error interno del servidor", details: error.message },
+      { status: 500 }
+    );
   }
 };
