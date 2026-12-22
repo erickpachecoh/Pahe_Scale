@@ -1821,6 +1821,8 @@
             max-width: 220px;
         }
     </style>
+
+    <script src="https://www.google.com/recaptcha/api.js?render=6LdPvk0uAAAAABNROlK4cgq5ocMr1BSHM4WcIc1U"></script>
 </head>
 
 <body>
@@ -2228,7 +2230,55 @@ REGLAS:
                 return L.join('\n');
             }
 
+            const RECAPTCHA_SITE_KEY = '6LdPvk0uAAAAABNROlK4cgq5ocMr1BSHM4WcIc1U';
+
+            async function getRecaptchaToken(action) {
+                return new Promise((resolve, reject) => {
+                    if (typeof grecaptcha === 'undefined') {
+                        reject(new Error('reCAPTCHA no cargó. Recarga la página.'));
+                        return;
+                    }
+                    grecaptcha.ready(() => {
+                        grecaptcha.execute(RECAPTCHA_SITE_KEY, { action })
+                            .then(token => {
+                                console.log('[PAHE RUBÍ] reCAPTCHA token OK:', token.slice(0, 20) + '...');
+                                resolve(token);
+                            })
+                            .catch(err => {
+                                console.error('[PAHE RUBÍ] reCAPTCHA execute error:', err);
+                                reject(err);
+                            });
+                    });
+                });
+            }
+
             async function callGemini() {
+                // ─── 1. reCAPTCHA v3 antes de gastar cuota de Gemini ───
+                console.log('[PAHE RUBÍ] Solicitando token reCAPTCHA...');
+                let recaptchaToken;
+                try {
+                    recaptchaToken = await getRecaptchaToken('diagnostico');
+                } catch (e) {
+                    console.error('[PAHE RUBÍ] reCAPTCHA error:', e);
+                    throw new Error('No se pudo verificar reCAPTCHA. Recarga la página e intenta de nuevo.');
+                }
+
+                const verifyRes = await fetch('/.netlify/functions/verify-recaptcha', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: recaptchaToken })
+                });
+                const verifyData = await verifyRes.json();
+                console.log('[PAHE RUBÍ] reCAPTCHA verify result:', verifyData);
+
+                if (!verifyData.success) {
+                    throw new Error('Verificación reCAPTCHA fallida. ' + (verifyData.errors && verifyData.errors.length ? verifyData.errors.join(', ') : 'Intenta de nuevo.'));
+                }
+                if (verifyData.score !== undefined && verifyData.score < 0.5) {
+                    throw new Error('Puntuación de seguridad baja (' + verifyData.score + '). Intenta de nuevo o usa WhatsApp.');
+                }
+
+                // ─── 2. Ahora sí: Gemini ───
                 const userMessage = buildGeminiUserMessage();
                 const response = await fetch(GEMINI_ENDPOINT, {
                     method: 'POST',

@@ -1,8 +1,8 @@
 // netlify/functions/verify-recaptcha.js
-// Verifica un token de reCAPTCHA contra la API de Google.
+// Verifica un token de reCAPTCHA v3 contra la API de Google.
+// Devuelve success + score + action + hostname para que el frontend valide umbral.
 
 exports.handler = async (event) => {
-  // Solo aceptar POST
   if (event.httpMethod !== 'POST') {
     return {
       statusCode: 405,
@@ -10,9 +10,7 @@ exports.handler = async (event) => {
     };
   }
 
-  // Leer la Secret Key desde variables de entorno
   const SECRET_KEY = process.env.SITE_RECAPTCHA_SECRET;
-
   if (!SECRET_KEY) {
     console.error('SITE_RECAPTCHA_SECRET no está configurada en Netlify');
     return {
@@ -21,7 +19,6 @@ exports.handler = async (event) => {
     };
   }
 
-  // Extraer el token del body
   let token;
   try {
     const body = JSON.parse(event.body || '{}');
@@ -40,13 +37,11 @@ exports.handler = async (event) => {
     };
   }
 
-  // Obtener la IP del cliente (mejora la verificación)
   const clientIp =
     event.headers['x-forwarded-for']?.split(',')[0].trim() ||
     event.headers['client-ip'] ||
     '';
 
-  // Llamar a la API de Google
   try {
     const params = new URLSearchParams();
     params.append('secret', SECRET_KEY);
@@ -61,7 +56,6 @@ exports.handler = async (event) => {
 
     const data = await googleRes.json();
 
-    // data.success = true si el captcha es válido
     if (!data.success) {
       console.warn('reCAPTCHA rechazado por Google:', data['error-codes']);
       return {
@@ -75,7 +69,13 @@ exports.handler = async (event) => {
 
     return {
       statusCode: 200,
-      body: JSON.stringify({ success: true }),
+      body: JSON.stringify({
+        success: true,
+        score: data.score,
+        action: data.action,
+        challenge_ts: data.challenge_ts,
+        hostname: data.hostname,
+      }),
     };
   } catch (err) {
     console.error('Error al verificar reCAPTCHA:', err);
