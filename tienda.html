@@ -923,6 +923,204 @@
             }
         }
     </style>
+    <style id="pahe-amatista-tienda">
+        /* ===== PAHE AMATISTA · ALIANZA ===== */
+        :root, [data-theme="light"] {
+            --beige: #FFFFFF;
+            --beige-2: #FAFAFA;
+            --text: #160B2A;
+            --text-strong: #0D0618;
+            --text-muted: #6B5B85;
+            --accent: #2D1854;
+            --accent-contrast: #FFFFFF;
+            --glass-bg: rgba(250, 248, 252, .55);
+            --glass-border: rgba(45, 24, 84, .34);
+            --glass-border-top: rgba(255, 255, 255, .92);
+            --pink: #E8DFF5;
+            --navy: #2D1854;
+            --blurple: #5B3A99;
+            --red: #7C3AED;
+        }
+        [data-theme="dark"] {
+            --beige: #0A0410;
+            --beige-2: #130818;
+            --text: #F0EAF9;
+            --text-strong: #FFFFFF;
+            --text-muted: #B0A0D0;
+            --accent: #AE9ECD;
+            --accent-contrast: #160B2A;
+            --glass-bg: rgba(20, 10, 32, .55);
+            --glass-border: rgba(174, 158, 205, .35);
+            --glass-border-top: rgba(255, 255, 255, .55);
+            --pink: #2D1854;
+            --navy: #AE9ECD;
+            --blurple: #AE9ECD;
+            --red: #AE9ECD;
+        }
+        body {
+            background: #FFFFFF !important;
+        }
+        [data-theme="dark"] body {
+            background: #0A0410 !important;
+        }
+        .quartz-bg {
+            filter: saturate(1.5) contrast(1.08) !important;
+        }
+        [data-theme="dark"] .quartz-bg {
+            filter: brightness(.75) saturate(1.6) !important;
+        }
+        /* Glass sin bordes */
+        .tienda-card,
+        .alianza-card,
+        .flip-card,
+        .welcome-face,
+        .card,
+        .quiz-card,
+        .faq-item,
+        .capsule,
+        .sol-card,
+        .purpose-card {
+            border: none !important;
+            border-top: none !important;
+            border-left: none !important;
+            border-right: none !important;
+            border-bottom: none !important;
+        }
+    </style>
+    <style id="pahe-amatista-sin-lineas-completo">
+        /* ===== PAHE AMATISTA · SIN LINEAS COMPLETO ===== */
+        .shop-face {
+            border: none !important;
+            border-top: none !important;
+            border-left: none !important;
+            border-right: none !important;
+            border-bottom: none !important;
+        }
+        .btn-glass {
+            border: none !important;
+            border-top: none !important;
+        }
+        .footer-links a {
+            border: none !important;
+            border-top: none !important;
+        }
+        .hub-note {
+            border: none !important;
+        }
+        .topbar {
+            border-bottom: none !important;
+        }
+        .tb-btn {
+            border: none !important;
+        }
+        .theme-tgl {
+            border: none !important;
+        }
+    </style>
+    <style id="pahe-amatista-alianza-sola">
+        /* ===== PAHE AMATISTA · ALIANZA SOLA v1 ===== */
+        .shop-grid {
+            grid-template-columns: 1fr !important;
+            max-width: 640px !important;
+        }
+        .shop-card,
+        .shop-card-inner,
+        .shop-face {
+            min-height: 640px !important;
+        }
+        @media(max-width:640px) {
+            .shop-card,
+            .shop-card-inner,
+            .shop-face {
+                min-height: 540px !important;
+            }
+        }
+        /* Face back: gradient amatista oscuro */
+        .shop-face-back {
+            background:
+                radial-gradient(ellipse 70% 60% at 20% 20%, rgba(174, 158, 205, .35) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(124, 58, 237, .25) 0%, transparent 65%),
+                linear-gradient(135deg, rgba(45, 24, 84, .85), rgba(45, 24, 84, .92)) !important;
+            color: #F0EAF9 !important;
+        }
+        .shop-face-back .back-title {
+            color: #FFFFFF !important;
+        }
+        .shop-face-back .back-text {
+            color: rgba(255, 255, 255, .92) !important;
+        }
+        .shop-face-back .back-text strong {
+            color: #AE9ECD !important;
+        }
+        .shop-face-back .back-text em {
+            color: rgba(255, 255, 255, .75) !important;
+        }
+        .shop-face-back .btn-glass.btn-primary {
+            background: linear-gradient(135deg, #7C3AED, #AE9ECD) !important;
+            color: #160B2A !important;
+        }
+        .shop-face-back .btn-glass.btn-ghost {
+            color: rgba(255, 255, 255, .85) !important;
+        }
+        /* Front: título más protagonista */
+        .shop-title {
+            font-size: 1.85rem !important;
+        }
+        @media(max-width:640px) {
+            .shop-title {
+                font-size: 1.5rem !important;
+            }
+        }
+    </style>
+    <style id="pahe-sin-bordes-global-v2">
+        /* ===== PAHE · SIN BORDES GLOBAL v2 ===== */
+        /* Sin borders en NINGÚN elemento (glass puro) */
+        *, *::before, *::after {
+            border: none !important;
+            border-top: none !important;
+            border-left: none !important;
+            border-right: none !important;
+            border-bottom: none !important;
+            outline: none !important;
+        }
+        /* Override rings → solo drop-shadow de profundidad */
+        .faq-item[open] {
+            box-shadow: 0 12px 32px rgba(225, 29, 72, .12) !important;
+        }
+        .quiz-opt.selected {
+            box-shadow: 0 8px 24px rgba(225, 29, 72, .25) !important;
+        }
+        .quiz-chip.selected {
+            box-shadow: 0 6px 16px rgba(225, 29, 72, .3) !important;
+        }
+        .quiz-btn-ghost {
+            box-shadow: none !important;
+        }
+        .quiz-field input:focus,
+        .quiz-field textarea:focus {
+            box-shadow: 0 4px 16px rgba(225, 29, 72, .15) !important;
+        }
+        .capsule {
+            box-shadow: 0 8px 24px rgba(225, 29, 72, .08) !important;
+        }
+        /* Separación visual por drop-shadow (mantiene profundidad) */
+        .quiz-card,
+        .faq-item,
+        .shop-face,
+        .sol-card,
+        .purpose-card,
+        .nfc-card,
+        .flip-front,
+        .flip-back,
+        .welcome-face,
+        .cta-image-card {
+            filter: drop-shadow(0 12px 32px rgba(0, 0, 0, .15)) !important;
+        }
+        /* Amatista: shadows con tinte morado */
+        [data-theme="light"] .shop-face {
+            filter: drop-shadow(0 12px 32px rgba(45, 24, 84, .15)) !important;
+        }
+    </style>
 </head>
 
 <body>
@@ -930,44 +1128,48 @@
     <div class="quartz-bg" aria-hidden="true">
         <svg class="qc qc-1" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <linearGradient id="hqPink" x1="0" y1="0" x2="0.8" y2="1">
-                    <stop offset="0%" stop-color="#EED2E2" stop-opacity="0.95" />
-                    <stop offset="60%" stop-color="#F5B8D8" stop-opacity="0.7" />
-                    <stop offset="100%" stop-color="#EED2E2" stop-opacity="0.2" />
+                <linearGradient id="dqa1" x1="0" y1="0" x2="0.8" y2="1">
+                    <stop offset="0%" stop-color="#E8DFF5" stop-opacity="0.95"/>
+                    <stop offset="55%" stop-color="#AE9ECD" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#5B3A99" stop-opacity="0.3"/>
+                </linearGradient>
+                <linearGradient id="dqa1b" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#AE9ECD" stop-opacity="0.2"/>
                 </linearGradient>
             </defs>
             <g transform="translate(150 200)">
-                <path d="M 0 -160 L 60 -50 L 40 100 L -40 140 L -70 20 Z" fill="url(#hqPink)"
-                    stroke="rgba(255,255,255,.5)" stroke-width="1" />
-                <path d="M 0 -160 L 60 -50 L 20 -20 L -30 -50 Z" fill="#FFFDF8" opacity="0.4" />
+                <path d="M 0 -160 L 60 -50 L 40 100 L -40 140 L -70 20 Z" fill="url(#dqa1)" stroke="rgba(174,158,205,.55)" stroke-width="1"/>
+                <path d="M 0 -160 L 60 -50 L 20 -20 L -30 -50 Z" fill="url(#dqa1b)"/>
+                <path d="M 40 100 L -40 140 L -20 40 L 20 -20 Z" fill="#FFFFFF" opacity="0.3"/>
             </g>
         </svg>
         <svg class="qc qc-2" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <linearGradient id="hqBlurple" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#6832E3" stop-opacity="0.85" />
-                    <stop offset="60%" stop-color="#8B5CF6" stop-opacity="0.6" />
-                    <stop offset="100%" stop-color="#6832E3" stop-opacity="0.1" />
+                <linearGradient id="dqa2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#5B3A99" stop-opacity="0.9"/>
+                    <stop offset="60%" stop-color="#7C3AED" stop-opacity="0.7"/>
+                    <stop offset="100%" stop-color="#2D1854" stop-opacity="0.2"/>
                 </linearGradient>
             </defs>
             <g transform="translate(150 200)">
-                <path d="M 0 -160 L 65 -55 L 45 105 L -45 145 L -75 25 Z" fill="url(#hqBlurple)"
-                    stroke="rgba(255,255,255,.4)" stroke-width="1" />
-                <path d="M 0 -160 L 65 -55 L 20 -25 L -35 -55 Z" fill="#FFFDF8" opacity="0.3" />
+                <path d="M 0 -170 L 70 -60 L 50 110 L -50 150 L -80 30 Z" fill="url(#dqa2)" stroke="rgba(174,158,205,.4)" stroke-width="1"/>
+                <path d="M 0 -170 L 70 -60 L 20 -30 L -40 -60 Z" fill="#C8BEE0" opacity="0.3"/>
+                <path d="M 50 110 L -50 150 L -25 50 L 20 -30 Z" fill="#AE9ECD" opacity="0.15"/>
             </g>
         </svg>
         <svg class="qc qc-3" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <linearGradient id="hqNavy" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#09318D" stop-opacity="0.9" />
-                    <stop offset="60%" stop-color="#1E3A8A" stop-opacity="0.7" />
-                    <stop offset="100%" stop-color="#09318D" stop-opacity="0.15" />
+                <linearGradient id="dqa3" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.85"/>
+                    <stop offset="60%" stop-color="#AE9ECD" stop-opacity="0.6"/>
+                    <stop offset="100%" stop-color="#2D1854" stop-opacity="0.15"/>
                 </linearGradient>
             </defs>
             <g transform="translate(150 200)">
-                <path d="M 0 -170 L 70 -60 L 50 110 L -50 150 L -80 30 Z" fill="url(#hqNavy)"
-                    stroke="rgba(255,255,255,.35)" stroke-width="1" />
-                <path d="M 0 -170 L 70 -60 L 20 -30 L -40 -60 Z" fill="#FFFDF8" opacity="0.25" />
+                <path d="M 0 -160 L 65 -55 L 45 105 L -45 145 L -75 25 Z" fill="url(#dqa3)" stroke="rgba(174,158,205,.45)" stroke-width="1"/>
+                <path d="M 0 -160 L 65 -55 L 20 -25 L -35 -55 Z" fill="#FFFFFF" opacity="0.35"/>
+                <path d="M 45 105 L -45 145 L -20 45 L 20 -25 Z" fill="#C8BEE0" opacity="0.2"/>
             </g>
         </svg>
     </div>
@@ -982,16 +1184,16 @@
                         <path d="M22 3 L8 22 L16 22 L11 37 L30 16 L20 16 L26 3 Z" fill="currentColor" />
                     </svg>
                 </div>
-                <span class="brand-text">Pahe Scale <small>· TIENDA</small></span>
+                <span class="brand-text">Pahe Scale <small>· ALIANZA</small></span>
             </a>
             <div class="top-actions">
                 <a href="index.html" class="tb-btn" aria-label="Inicio" title="Inicio"><span
                         class="tb-label">Inicio</span></a>
                 <a href="diagnostico.html" class="tb-btn tb-btn-red" aria-label="Diagnóstico" title="Diagnóstico"><span
                         class="tb-label">Diagnóstico</span></a>
-                <a href="tienda.html" class="tb-btn" aria-label="Tienda" title="Tienda"><span
-                        class="tb-label">Tienda</span></a>
-                <a href="https://www.instagram.com/pahe_scale" target="_blank" rel="noopener noreferrer"
+                <a href="tienda.html" class="tb-btn" aria-label="Alianza" title="Alianza"><span
+                        class="tb-label">Alianza</span></a>
+                <a href="https://www.instagram.com/pahe_scale_oficial" target="_blank" rel="noopener noreferrer"
                     class="tb-btn tb-btn-instagram" aria-label="Instagram" title="Instagram">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" aria-hidden="true">
@@ -1007,57 +1209,41 @@
 
     <section class="hero">
         <div class="hero-inner">
-            <span class="hero-badge">Dos catálogos · Una misma apuesta por lo local</span>
-            <h1>Elige tu tienda: ropa bordada Pahe o marcas locales</h1>
-            <p>Cada compra apoya a alguien que decidió creer en su marca. Elige por dónde empezar.</p>
+            <span class="hero-badge">Alianza · Vitrina híbrida</span>
+            <h1>Alianzas que hacen crecer lo hecho en Colombia</h1>
+            <p>Una vitrina híbrida para marcas alternativas, slow fashion y emprendimientos locales. Cada alianza, una historia.</p>
         </div>
     </section>
 
     <main class="shop-grid">
 
-        <div class="shop-card">
-            <div class="shop-card-inner">
-                <div class="shop-face shop-face-front">
-                    <div class="shop-img-wrap">
-                        <img src="Pahe_Scale_tienda.png" alt="Colección Pahe Scale — ropa bordada colombiana"
-                            onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-                        <span class="fallback" style="display:none">⚡</span>
-                    </div>
-                    <span class="shop-tag">Colección propia</span>
-                    <h2 class="shop-title">Colección Pahe</h2>
-                    <p class="shop-desc">Gorras, hoodies, camisetas, medias, tote bags y accesorios para mascotas.
-                        Diseño bordado con identidad colombiana.</p>
-                    <a href="tienda-pahe.html" class="btn-glass btn-primary">Explorar colección</a>
-                </div>
-            </div>
-        </div>
-
         <div class="shop-card" id="cardEmergente">
             <div class="shop-card-inner">
                 <div class="shop-face shop-face-front">
                     <div class="shop-img-wrap"
-                        style="background:linear-gradient(135deg,rgba(238,210,226,.8),rgba(9,49,141,.4))">
-                        <img src="Emergente_Catalogo.png" alt="La Emergente Feria — marcas locales colombianas"
+                        style="background:linear-gradient(135deg,rgba(174,158,205,.8),rgba(45,24,84,.4))">
+                        <img src="Emergente_Catalogo.png"
+                            alt="La Emergente Feria × Pahe Scale — alianza por el talento local colombiano"
                             onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
                         <span class="fallback" style="display:none">🌱</span>
                     </div>
-                    <span class="shop-tag shop-tag-emergente">Catálogo colaborativo</span>
-                    <h2 class="shop-title">La Emergente × Pahe</h2>
-                    <p class="shop-desc">Marcas locales que merecen ser conocidas. Arte, música y accesorios y mucho
-                        más.</p>
-                    <button type="button" class="btn-glass btn-primary" data-flip>Conocer el proyecto</button>
+                    <span class="shop-tag shop-tag-emergente">Alianza · Vitrina híbrida</span>
+                    <h2 class="shop-title">Emergente × Pahe Scale</h2>
+                    <p class="shop-desc">Una alianza por el talento local. Damos visibilidad híbrida —presencial y
+                        digital— a marcas alternativas, slow fashion y emprendimientos que merecen crecer.</p>
+                    <button type="button" class="btn-glass btn-primary" data-flip>Conocer la alianza</button>
                 </div>
                 <div class="shop-face shop-face-back">
-                    <h2 class="back-title">Esto no es solo un catálogo.</h2>
+                    <h2 class="back-title">Una vitrina digital para lo hecho en Colombia.</h2>
                     <p class="back-text">
-                        <strong>Es una apuesta por el talento local.</strong>
-                        Por las marcas que están empezando. Por los que creen que lo hecho en Colombia merece estar
-                        online.
-                        <em>La Emergente × Pahe Scale es un espacio gratuito, sin comisiones, donde los emprendedores de
-                            La Emergente Feria tienen su vitrina digital 24/7. Cada pedido llega directo a su WhatsApp.
-                            Cada venta es 100% para ellos.</em>
+                        <strong>No es solo un catálogo.</strong>
+                        Es una apuesta real por las marcas que están empezando: slow fashion, arte, música y accesorios
+                        hechos con identidad local.
+                        <em>La Emergente Feria × Pahe Scale es un espacio gratuito, sin comisiones, sin intermediarios.
+                            Cada pedido llega directo al WhatsApp de cada marca. Cada venta es 100% para ellas. Ellas
+                            crecen, nosotros aprendemos, y lo hecho en Colombia gana visibilidad.</em>
                     </p>
-                    <a href="catalogo-emergente.html" class="btn-glass btn-primary">Entrar al catálogo</a>
+                    <a href="Laemergenteferia.html" class="btn-glass btn-primary">Entrar al catálogo</a>
                     <button type="button" class="btn-glass btn-ghost" data-flip>Volver</button>
                 </div>
             </div>
@@ -1070,8 +1256,8 @@
             <a href="index.html">Inicio</a>
             <a href="diagnostico.html" class="red">Diagnóstico gratis</a>
             <a href="tienda-pahe.html">Colección Pahe</a>
-            <a href="catalogo-emergente.html">La Emergente</a>
-            <a href="https://www.instagram.com/pahe_scale" target="_blank" rel="noopener noreferrer"
+            <a href="Laemergenteferia.html">La Emergente</a>
+            <a href="https://www.instagram.com/pahe_scale_oficial" target="_blank" rel="noopener noreferrer"
                 class="instagram-link" aria-label="Instagram de Pahe Scale" title="Instagram">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">

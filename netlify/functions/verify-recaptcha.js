@@ -1,8 +1,18 @@
+// PAHE VERIFY-RECAPTCHA · DEV BYPASS v1
 // netlify/functions/verify-recaptcha.js
 // Verifica un token de reCAPTCHA v3 contra la API de Google.
 // Devuelve success + score + action + hostname para que el frontend valide umbral.
 
 exports.handler = async (event) => {
+  // Bypass reCAPTCHA en dev (netlify dev)
+  if (process.env.NETLIFY_DEV === 'true' || process.env.CONTEXT === 'dev') {
+    return {
+      statusCode: 200,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ success: true, score: 0.9, action: 'diagnostico', dev_mode: true })
+    };
+  }
+
   if (event.httpMethod !== 'POST') {
     return {
       statusCode: 405,

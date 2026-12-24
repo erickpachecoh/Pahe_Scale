@@ -1,12 +1,3 @@
-#!/bin/bash
-set -e
-FILE="netlify/functions/verify-recaptcha.js"
-BACKUP="netlify/functions/verify-recaptcha.js.bak.recaptcha3.$(date +%Y%m%d_%H%M%S)"
-[ ! -f "$FILE" ] && { echo "❌ No se encontró $FILE"; exit 1; }
-cp "$FILE" "$BACKUP"
-echo "✅ Backup: $BACKUP"
-
-cat > "$FILE" << 'JSEOF'
 // netlify/functions/verify-recaptcha.js
 // Verifica un token de reCAPTCHA v3 contra la API de Google.
 // Devuelve success + score + action + hostname para que el frontend valide umbral.
@@ -94,14 +85,3 @@ exports.handler = async (event) => {
     };
   }
 };
-JSEOF
-
-echo ""
-echo "🔍 Verificación:"
-grep -q "score: data.score" netlify/functions/verify-recaptcha.js && echo "  ✅ score devuelto" || echo "  ❌ score"
-grep -q "action: data.action" netlify/functions/verify-recaptcha.js && echo "  ✅ action devuelto" || echo "  ❌ action"
-grep -q "siteverify" netlify/functions/verify-recaptcha.js && echo "  ✅ siteverify" || echo "  ❌ siteverify"
-grep -q "SITE_RECAPTCHA_SECRET" netlify/functions/verify-recaptcha.js && echo "  ✅ secret env" || echo "  ❌ secret env"
-
-echo ""
-echo "Si algo falla: cp $BACKUP $FILE"
