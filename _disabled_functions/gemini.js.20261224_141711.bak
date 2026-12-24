@@ -1,0 +1,84 @@
+// netlify/functions/gemini.js
+// Llama DIRECTAMENTE a la API de Google Gemini usando nuestra propia GEMINI_API_KEY.
+// NO usa Netlify AI Gateway (evita el error "Direct AI Gateway access is not available on the free tier").
+
+const MODEL_DEFAULT = "gemini-2.5-flash-lite";
+const ENDPOINT_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+
+exports.handler = async function (event) {
+  if (event.httpMethod !== "POST") {
+    return { statusCode: 405, headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": apiKey
+    }, body: JSON.stringify({ error: "Método no permitido" }) };
+  }
+
+  let payload;
+  try {
+    payload = JSON.parse(event.body || "{}");
+  } catch (e) {
+    return { statusCode: 400, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ error: "JSON inválido" }) };
+  }
+
+  const { systemPrompt, userMessage, isJson } = payload;
+
+  if (!userMessage || typeof userMessage !== "string") {
+    return { statusCode: 400, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ error: "userMessage requerido" }) };
+  }
+
+  // --- API KEY: preferimos la del entorno. En dev, permitimos GEMINI_API_KEY_DEV si existe ---
+  const isDev = process.env.NETLIFY_DEV === "true" || process.env.CONTEXT === "dev";
+  const apiKey = (isDev && process.env.GEMINI_API_KEY_DEV) || process.env.GEMINI_API_KEY;
+
+  if (!apiKey) {
+    console.error("GEMINI_API_KEY no configurada en Netlify");
+    return { statusCode: 500, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ error: "Configuración del servidor incompleta (falta GEMINI_API_KEY)" }) };
+  }
+
+  const MODEL = process.env.GEMINI_MODEL || MODEL_DEFAULT;
+  // 👇 URL DIRECTA a Google. Ignoramos cualquier GOOGLE_GEMINI_BASE_URL que Netlify inyecte por el Gateway.
+  const url = `${ENDPOINT_BASE}/${MODEL}:generateContent`;
+
+  const geminiPayload = {
+    ...(systemPrompt && { systemInstruction: { parts: [{ text: systemPrompt }] } }),
+    contents: [{ role: "user", parts: [{ text: userMessage }] }],
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 1200,
+      ...(isJson && { responseMimeType: "application/json" })
+    }
+  };
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(geminiPayload)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("Gemini error:", data);
+      return {
+        statusCode: response.status,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ error: data.error?.message || "Error en Gemini" })
+      };
+    }
+
+    const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    return {
+      statusCode: 200,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reply: replyText })
+    };
+  } catch (error) {
+    console.error("Fetch error:", error);
+    return {
+      statusCode: 500,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ error: "Error interno del servidor", details: error.message })
+    };
+  }
+};
