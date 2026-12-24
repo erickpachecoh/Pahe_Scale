@@ -1121,6 +1121,124 @@
             filter: drop-shadow(0 12px 32px rgba(45, 24, 84, .15)) !important;
         }
     </style>
+    <style id="pahe-perf-lightweight-v1">
+        /* ===== PAHE · PERF LIGHTWEIGHT v1 ===== */
+        /* 1) Reducir planetas: solo 2 visibles (saturno-cromo + galaxia) */
+        .y2k-bg-p1,
+        .y2k-bg-p2,
+        .y2k-bg-p3,
+        .y2k-bg-p6,
+        .y2k-bg-p7,
+        .y2k-bg-p8 {
+            display: none !important;
+        }
+        /* 2) Planetas activos: sin drop-shadow animado, sin rotación pesada */
+        .y2k-bg-p4,
+        .y2k-bg-p5 {
+            filter: none !important;
+            opacity: .35 !important;
+            animation: y2kBgFloatLight 30s ease-in-out infinite !important;
+            will-change: transform;
+            transform: translateZ(0);
+        }
+        @keyframes y2kBgFloatLight {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -12px, 0); }
+        }
+        /* 3) Star field: sin twinkle (opacidad fija) y con menos densidades */
+        .y2k-stars-field {
+            animation: none !important;
+            opacity: .85 !important;
+            /* Reducir el campo a la mitad */
+            background-image:
+                radial-gradient(1.6px 1.6px at 8% 14%, #FFFFFF, transparent),
+                radial-gradient(1px 1px at 24% 62%, #FFFFFF, transparent),
+                radial-gradient(1.4px 1.4px at 40% 78%, #FFFFFF, transparent),
+                radial-gradient(1px 1px at 56% 12%, #FFFFFF, transparent),
+                radial-gradient(2px 2px at 72% 34%, #FFFFFF, transparent),
+                radial-gradient(1.5px 1.5px at 88% 18%, #FFFFFF, transparent),
+                radial-gradient(1px 1px at 12% 86%, #FFFFFF, transparent),
+                radial-gradient(1.6px 1.6px at 52% 92%, #FFFFFF, transparent),
+                radial-gradient(1.4px 1.4px at 84% 62%, #FFFFFF, transparent),
+                radial-gradient(1.2px 1.2px at 76% 74%, #FFFFFF, transparent),
+                radial-gradient(1px 1px at 4% 50%, #FFFFFF, transparent),
+                radial-gradient(1.5px 1.5px at 20% 28%, #FFFFFF, transparent) !important;
+            background-size: 100% 100% !important;
+        }
+        /* 4) Constelación SVG: fuera (decorativa y pesada) */
+        .y2k-constellation {
+            display: none !important;
+        }
+        /* 5) Chrome sphere: fuera (redundante) */
+        .y2k-chrome-sphere {
+            display: none !important;
+        }
+        /* 6) Reducir backdrop-filter global: de 18px → 10px en cards */
+        .y2k-glass, .filters-wrap, .marca-card, .y2k-modal-content,
+        .y2k-pillar, .y2k-cat-card, .y2k-bento-item, .y2k-testi-card,
+        .faq-item, .emergente-note, .y2k-brand-row, .y2k-stage-shell {
+            -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+            backdrop-filter: blur(10px) saturate(140%) !important;
+        }
+        /* 7) Quitar will-change masivo */
+        * { will-change: auto !important; }
+        .y2k-bg-p4, .y2k-bg-p5 { will-change: transform !important; }
+        /* 8) Detener animaciones de logos/stickers en móvil */
+        @media(max-width: 768px) {
+            .y2k-logo, .y2k-logo-hover, .y2k-decor-sticker, .y2k-decor-planet {
+                animation: none !important;
+            }
+            .y2k-decor-planet, .y2k-bg-p4, .y2k-bg-p5 {
+                display: none !important;
+            }
+            .y2k-stars-field {
+                opacity: .5 !important;
+            }
+        }
+        /* 9) Quitar drop-shadow de los planetas animados */
+        .y2k-bg-planet {
+            filter: none !important;
+        }
+        /* 10) Contenido: lazy render de secciones fuera de viewport */
+        .y2k-about, .y2k-cats, .y2k-gallery, .y2k-testi, .faq-section {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 800px;
+        }
+    </style>
+    <style id="pahe-tienda-mobile-buttons-labels">
+        /* ===== PAHE TIENDA · MOBILE BUTTONS LABELS v1 ===== */
+        /* En móvil: los labels del topbar NO se ocultan, se reducen de tamaño */
+        @media(max-width: 820px) {
+            .tb-label {
+                display: inline !important;
+                font-size: 0.66rem !important;
+                letter-spacing: 0 !important;
+                line-height: 1.05 !important;
+                font-weight: 800 !important;
+            }
+            .tb-btn {
+                padding: 5px 7px !important;
+                font-size: 0.66rem !important;
+                min-width: unset !important;
+                gap: 3px !important;
+                white-space: nowrap;
+            }
+            .topbar-inner { gap: 4px !important; }
+            .top-actions { gap: 4px !important; }
+            .brand-text { display: none !important; }
+            .brand { gap: 0 !important; }
+        }
+        @media(max-width: 420px) {
+            .tb-label { font-size: 0.6rem !important; }
+            .tb-btn { padding: 4px 6px !important; }
+            .tb-btn-instagram { padding: 5px !important; min-width: 30px !important; min-height: 30px !important; }
+        }
+        @media(max-width: 360px) {
+            .tb-label { font-size: 0.55rem !important; }
+            .tb-btn { padding: 3px 5px !important; }
+        }
+    </style>
+    <!-- PAHE TIENDA · MOBILE BUTTONS LABELS v1 -->
 </head>
 
 <body>
