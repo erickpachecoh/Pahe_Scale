@@ -1,10 +1,5 @@
-// PAHE VERIFY-RECAPTCHA · DEV BYPASS v1
 // netlify/functions/verify-recaptcha.js
-// Verifica un token de reCAPTCHA v3 contra la API de Google.
-// Devuelve success + score + action + hostname para que el frontend valide umbral.
-
 exports.handler = async (event) => {
-  // Bypass reCAPTCHA en dev (netlify dev)
   if (process.env.NETLIFY_DEV === 'true' || process.env.CONTEXT === 'dev') {
     return {
       statusCode: 200,
@@ -20,8 +15,8 @@ exports.handler = async (event) => {
     };
   }
 
-  const SECRET_KEY = process.env.SITE_RECAPTCHA_SECRET;
-  if (!SECRET_KEY) {
+  const API_KEY = process.env.SITE_RECAPTCHA_SECRET;
+  if (!API_KEY) {
     console.error('SITE_RECAPTCHA_SECRET no está configurada en Netlify');
     return {
       statusCode: 500,
@@ -29,10 +24,11 @@ exports.handler = async (event) => {
     };
   }
 
-  let token;
+  let token, expectedAction;
   try {
     const body = JSON.parse(event.body || '{}');
     token = body.token;
+    expectedAction = body.action || 'diagnostico';
   } catch (e) {
     return {
       statusCode: 400,
@@ -47,32 +43,30 @@ exports.handler = async (event) => {
     };
   }
 
-  const clientIp =
-    event.headers['x-forwarded-for']?.split(',')[0].trim() ||
-    event.headers['client-ip'] ||
-    '';
-
   try {
-    const params = new URLSearchParams();
-    params.append('secret', SECRET_KEY);
-    params.append('response', token);
-    if (clientIp) params.append('remoteip', clientIp);
+    const url = `https://recaptchaenterprise.googleapis.com/v1/projects/pahe-scale/assessments?key=${API_KEY}`;
 
-    const googleRes = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+    const googleRes = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: params.toString(),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: {
+          token: token,
+          expectedAction: expectedAction,
+          siteKey: '6LdPvk0uAAAAABNROlK4cgq5ocMr1BSHM4WcIc1U',
+        },
+      }),
     });
 
     const data = await googleRes.json();
 
-    if (!data.success) {
-      console.warn('reCAPTCHA rechazado por Google:', data['error-codes']);
+    if (!data.tokenProperties?.valid) {
+      console.warn('reCAPTCHA Enterprise rechazado:', data.tokenProperties?.invalidReason || data);
       return {
         statusCode: 200,
         body: JSON.stringify({
           success: false,
-          errors: data['error-codes'] || [],
+          errors: [data.tokenProperties?.invalidReason || 'INVALID_TOKEN'],
         }),
       };
     }
@@ -81,14 +75,13 @@ exports.handler = async (event) => {
       statusCode: 200,
       body: JSON.stringify({
         success: true,
-        score: data.score,
-        action: data.action,
-        challenge_ts: data.challenge_ts,
-        hostname: data.hostname,
+        score: data.riskAnalysis?.score ?? 0,
+        action: data.tokenProperties?.action,
+        hostname: data.tokenProperties?.hostname,
       }),
     };
   } catch (err) {
-    console.error('Error al verificar reCAPTCHA:', err);
+    console.error('Error al verificar reCAPTCHA Enterprise:', err);
     return {
       statusCode: 500,
       body: JSON.stringify({ success: false, error: 'Verification failed' }),

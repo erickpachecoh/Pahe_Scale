@@ -29,22 +29,25 @@ export default async (req) => {
       return Response.json({ error: "Token reCAPTCHA requerido" }, { status: 400 });
     }
     try {
-      const params = new URLSearchParams();
-      params.append("secret", RECAPTCHA_SECRET);
-      params.append("response", recaptchaToken);
-
-      const verifyRes = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      const verifyRes = await fetch(`https://recaptchaenterprise.googleapis.com/v1/projects/pahe-scale/assessments?key=${RECAPTCHA_SECRET}`, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: params.toString()
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: {
+            token: recaptchaToken,
+            expectedAction: "diagnostico",
+            siteKey: "6LdPvk0uAAAAABNROlK4cgq5ocMr1BSHM4WcIc1U"
+          }
+        })
       });
       const verifyData = await verifyRes.json();
 
-      if (!verifyData.success) {
-        return Response.json({ error: "Verificación reCAPTCHA fallida", codes: verifyData["error-codes"] }, { status: 403 });
+      if (!verifyData.tokenProperties?.valid) {
+        return Response.json({ error: "Verificación reCAPTCHA fallida", codes: [verifyData.tokenProperties?.invalidReason || "INVALID_TOKEN"] }, { status: 403 });
       }
-      if (verifyData.score !== undefined && verifyData.score < 0.5) {
-        return Response.json({ error: "Score reCAPTCHA bajo", score: verifyData.score }, { status: 403 });
+      const score = verifyData.riskAnalysis?.score ?? 0;
+      if (score < 0.5) {
+        return Response.json({ error: "Score reCAPTCHA bajo", score }, { status: 403 });
       }
     } catch (err) {
       console.error("reCAPTCHA verify error:", err);
@@ -64,7 +67,7 @@ export default async (req) => {
   const MODEL = "gemini-3.5-flash-lite";
   // Con AI Gateway, Netlify define GOOGLE_GEMINI_BASE_URL junto con la key.
   // Con una key propia, la variable no existe y se llama directo a Google.
-  const baseUrl = (process.env.GOOGLE_GEMINI_BASE_URL || "https://generativelanguage.googleapis.com").replace(/\/$/, "");
+  const baseUrl = (process.env.GOOGLE_GEMINI_BASE_URL || "https://https://googleapis.com${RECAPTCHA_SECRET}").replace(/\/$/, "");
   const url = `${baseUrl}/v1beta/models/${MODEL}:generateContent`;
 
   const geminiPayload = {

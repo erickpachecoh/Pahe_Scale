@@ -1662,7 +1662,11 @@
     </style>
     <style id="pahe-rubi-agent-seducer-styles">
         /* ===== PAHE RUBÍ AGENT · SEDUCER v1 ===== */
-        .pahe-agent-header { text-align: center; margin-bottom: 22px; }
+        .pahe-agent-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
         .pahe-agent-crystal {
             position: relative;
             width: 72px;
@@ -1670,10 +1674,19 @@
             margin: 0 auto 14px;
             animation: agentFloat 4s ease-in-out infinite;
         }
+
         @keyframes agentFloat {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-6px) rotate(2deg); }
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(2deg);
+            }
         }
+
         .pahe-crystal-core {
             position: absolute;
             inset: 12px;
@@ -1682,10 +1695,19 @@
             box-shadow: 0 0 30px rgba(225, 29, 72, .65), inset 0 0 20px rgba(255, 220, 230, .4);
             animation: crystalShine 3s ease-in-out infinite;
         }
+
         @keyframes crystalShine {
-            0%, 100% { filter: brightness(1) saturate(1.1); }
-            50% { filter: brightness(1.2) saturate(1.4); }
+
+            0%,
+            100% {
+                filter: brightness(1) saturate(1.1);
+            }
+
+            50% {
+                filter: brightness(1.2) saturate(1.4);
+            }
         }
+
         .pahe-crystal-glow {
             position: absolute;
             inset: 0;
@@ -1693,16 +1715,35 @@
             animation: crystalGlow 2.5s ease-in-out infinite;
             pointer-events: none;
         }
+
         @keyframes crystalGlow {
-            0%, 100% { opacity: .55; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.2); }
+
+            0%,
+            100% {
+                opacity: .55;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
         }
+
         .pahe-crystal-pulse .pahe-crystal-core {
             animation: crystalPulse 1.5s ease-in-out infinite, crystalShine 3s ease-in-out infinite;
         }
+
         @keyframes crystalPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
         }
 
         /* PBC sticker variant */
@@ -1718,10 +1759,26 @@
             align-items: center;
             text-align: center;
         }
-        .gift-nfc-sticker .gift-nfc-name { font-size: 1rem !important; }
-        .gift-nfc-sticker .gift-nfc-role { font-size: .65rem !important; }
-        .gift-nfc-sticker .gift-nfc-brand { font-size: .55rem !important; margin-bottom: 4px !important; }
-        .gift-nfc-sticker .gift-nfc-tap { bottom: 8px !important; right: 50% !important; transform: translateX(50%) !important; font-size: 1rem !important; }
+
+        .gift-nfc-sticker .gift-nfc-name {
+            font-size: 1rem !important;
+        }
+
+        .gift-nfc-sticker .gift-nfc-role {
+            font-size: .65rem !important;
+        }
+
+        .gift-nfc-sticker .gift-nfc-brand {
+            font-size: .55rem !important;
+            margin-bottom: 4px !important;
+        }
+
+        .gift-nfc-sticker .gift-nfc-tap {
+            bottom: 8px !important;
+            right: 50% !important;
+            transform: translateX(50%) !important;
+            font-size: 1rem !important;
+        }
 
         /* Gancho urgencia */
         .plan-urgencia {
@@ -1732,7 +1789,10 @@
             font-family: var(--font-mono);
             letter-spacing: .5px;
         }
-        [data-theme="dark"] .plan-urgencia { color: #FB7185; }
+
+        [data-theme="dark"] .plan-urgencia {
+            color: #FB7185;
+        }
 
         /* Knockout CTA */
         .pahe-knockout-cta {
@@ -1746,27 +1806,47 @@
             overflow: hidden;
             animation: knockoutPulse 2.4s ease-in-out infinite;
         }
+
         @keyframes knockoutPulse {
-            0%, 100% { box-shadow: 0 12px 32px rgba(37, 211, 102, .4), 0 0 0 0 rgba(37, 211, 102, .6); }
-            50% { box-shadow: 0 18px 42px rgba(37, 211, 102, .55), 0 0 0 8px rgba(37, 211, 102, 0); }
+
+            0%,
+            100% {
+                box-shadow: 0 12px 32px rgba(37, 211, 102, .4), 0 0 0 0 rgba(37, 211, 102, .6);
+            }
+
+            50% {
+                box-shadow: 0 18px 42px rgba(37, 211, 102, .55), 0 0 0 8px rgba(37, 211, 102, 0);
+            }
         }
+
         .pahe-knockout-cta::before {
             content: '';
             position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .25), transparent);
             animation: knockoutShine 3s ease-in-out infinite;
         }
+
         @keyframes knockoutShine {
-            0% { left: -100%; }
-            50%, 100% { left: 100%; }
+            0% {
+                left: -100%;
+            }
+
+            50%,
+            100% {
+                left: 100%;
+            }
         }
+
         .knockout-icon {
             font-size: 1.6rem;
             flex-shrink: 0;
             filter: drop-shadow(0 0 8px rgba(255, 255, 255, .6));
         }
+
         .knockout-text {
             display: flex;
             flex-direction: column;
@@ -1775,8 +1855,19 @@
             line-height: 1.25;
             color: #fff;
         }
-        .knockout-text strong { font-size: .95rem; font-weight: 900; letter-spacing: .2px; }
-        .knockout-text small { font-size: .7rem; font-weight: 600; opacity: .9; margin-top: 2px; }
+
+        .knockout-text strong {
+            font-size: .95rem;
+            font-weight: 900;
+            letter-spacing: .2px;
+        }
+
+        .knockout-text small {
+            font-size: .7rem;
+            font-weight: 600;
+            opacity: .9;
+            margin-top: 2px;
+        }
     </style>
     <style id="pahe-rubi-visible-errors-styles">
         /* ===== PAHE RUBÍ · GEMINI VISIBLE ERRORS v1 ===== */
@@ -1792,6 +1883,7 @@
             line-height: 1.5;
             word-break: break-word;
         }
+
         .pahe-error-banner code {
             font-family: var(--font-mono);
             font-size: .74rem;
@@ -1800,7 +1892,11 @@
             border-radius: 4px;
             color: #9F1239;
         }
-        [data-theme="dark"] .pahe-error-banner code { color: #FB7185; }
+
+        [data-theme="dark"] .pahe-error-banner code {
+            color: #FB7185;
+        }
+
         .pahe-error-hint {
             font-size: .78rem;
             color: var(--text-muted);
@@ -1808,6 +1904,7 @@
             margin: 10px 0 18px;
             text-align: center;
         }
+
         .pahe-error-actions {
             display: flex;
             gap: 10px;
@@ -1815,6 +1912,7 @@
             justify-content: center;
             margin-top: 8px;
         }
+
         .pahe-error-actions .quiz-btn {
             flex: 1;
             min-width: 140px;
@@ -1822,25 +1920,31 @@
         }
     </style>
 
-    <script src="https://www.google.com/recaptcha/api.js?render=6LdPvk0uAAAAABNROlK4cgq5ocMr1BSHM4WcIc1U"></script>
+    <script src="https://google.com"></script>
     <style id="pahe-rubi-sin-bordes">
         /* ===== PAHE RUBÍ · BLANCO PURO + SIN BORDES ===== */
-        :root, [data-theme="light"] {
+        :root,
+        [data-theme="light"] {
             --beige: #FFFFFF;
             --beige-2: #FAFAFA;
         }
+
         body {
             background: #FFFFFF !important;
         }
+
         [data-theme="dark"] body {
             background: #0A0507 !important;
         }
+
         .quartz-bg {
             filter: saturate(1.6) contrast(1.08) !important;
         }
+
         [data-theme="dark"] .quartz-bg {
             filter: brightness(.75) saturate(1.7) contrast(1.05) !important;
         }
+
         /* Glass sin bordes (mantienen box-shadow + drop-shadow) */
         .quiz-card {
             border-top: none !important;
@@ -1848,62 +1952,77 @@
             border-right: none !important;
             border-bottom: none !important;
         }
+
         .faq-item {
             border: none !important;
         }
+
         .faq-item[open] {
             border: none !important;
             box-shadow: 0 0 0 2px rgba(225, 29, 72, .35), 0 12px 32px rgba(225, 29, 72, .12) !important;
         }
+
         .capsule {
             border: none !important;
             border-left: none !important;
             box-shadow: inset 3px 0 0 0 var(--rubi), 0 8px 24px rgba(225, 29, 72, .08) !important;
         }
+
         .quiz-opt {
             border: none !important;
             box-shadow: 0 4px 12px rgba(225, 29, 72, .06) !important;
         }
+
         .quiz-opt.selected {
             border: none !important;
             box-shadow: 0 0 0 2px var(--rubi), 0 8px 24px rgba(225, 29, 72, .25) !important;
         }
+
         .quiz-chip {
             border: none !important;
             box-shadow: 0 2px 8px rgba(225, 29, 72, .08) !important;
         }
+
         .quiz-chip.selected {
             border: none !important;
             box-shadow: 0 0 0 2px var(--rubi), 0 6px 16px rgba(225, 29, 72, .3) !important;
         }
+
         .quiz-field input,
         .quiz-field textarea {
             border: none !important;
             box-shadow: 0 2px 8px rgba(225, 29, 72, .08) !important;
         }
+
         .quiz-field input:focus,
         .quiz-field textarea:focus {
             border: none !important;
             box-shadow: 0 0 0 2px var(--rubi), 0 4px 16px rgba(225, 29, 72, .15) !important;
         }
+
         .mini-btn {
             border: none !important;
             box-shadow: 0 4px 12px rgba(225, 29, 72, .08) !important;
         }
+
         .mini-btn-blurple {
             border: none !important;
             box-shadow: 0 6px 18px rgba(190, 18, 60, .35) !important;
         }
+
         .quiz-btn-primary {
             border: none !important;
         }
+
         .quiz-btn-ghost {
             border: none !important;
             box-shadow: inset 0 0 0 1px rgba(225, 29, 72, .25) !important;
         }
+
         .faq-icon {
             border: none !important;
         }
+
         .quiz-progress {
             background: rgba(225, 29, 72, .15) !important;
             border: none !important;
@@ -1920,7 +2039,9 @@
     <style id="pahe-sin-bordes-global-v2">
         /* ===== PAHE · SIN BORDES GLOBAL v2 ===== */
         /* Sin borders en NINGÚN elemento (glass puro) */
-        *, *::before, *::after {
+        *,
+        *::before,
+        *::after {
             border: none !important;
             border-top: none !important;
             border-left: none !important;
@@ -1928,26 +2049,33 @@
             border-bottom: none !important;
             outline: none !important;
         }
+
         /* Override rings → solo drop-shadow de profundidad */
         .faq-item[open] {
             box-shadow: 0 12px 32px rgba(225, 29, 72, .12) !important;
         }
+
         .quiz-opt.selected {
             box-shadow: 0 8px 24px rgba(225, 29, 72, .25) !important;
         }
+
         .quiz-chip.selected {
             box-shadow: 0 6px 16px rgba(225, 29, 72, .3) !important;
         }
+
         .quiz-btn-ghost {
             box-shadow: none !important;
         }
+
         .quiz-field input:focus,
         .quiz-field textarea:focus {
             box-shadow: 0 4px 16px rgba(225, 29, 72, .15) !important;
         }
+
         .capsule {
             box-shadow: 0 8px 24px rgba(225, 29, 72, .08) !important;
         }
+
         /* Separación visual por drop-shadow (mantiene profundidad) */
         .quiz-card,
         .faq-item,
@@ -1961,12 +2089,14 @@
         .cta-image-card {
             filter: drop-shadow(0 12px 32px rgba(0, 0, 0, .15)) !important;
         }
+
         /* Amatista: shadows con tinte morado */
         [data-theme="light"] .shop-face {
             filter: drop-shadow(0 12px 32px rgba(45, 24, 84, .15)) !important;
         }
     </style>
     <!-- PAHE RUBÍ · DEV BYPASS v1 -->
+    <script src="https://www.google.com/recaptcha/enterprise.js?render=6LdPvk0uAAAAABNROlK4cgq5ocMr1BSHM4WcIc1U"></script>
 </head>
 
 <body>
@@ -2382,8 +2512,8 @@ REGLAS:
                         reject(new Error('reCAPTCHA no cargó. Recarga la página.'));
                         return;
                     }
-                    grecaptcha.ready(() => {
-                        grecaptcha.execute(RECAPTCHA_SITE_KEY, { action })
+                    grecaptcha.enterprise.ready(() => {
+                        grecaptcha.enterprise.execute(RECAPTCHA_SITE_KEY, { action })
                             .then(token => {
                                 console.log('[PAHE RUBÍ] reCAPTCHA token OK:', token.slice(0, 20) + '...');
                                 resolve(token);
@@ -2400,32 +2530,32 @@ REGLAS:
                 const IS_DEV = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.search.includes('dev=1');
                 if (!IS_DEV) {
 
-                // ─── 1. reCAPTCHA v3 antes de gastar cuota de Gemini ───
-                console.log('[PAHE RUBÍ] Solicitando token reCAPTCHA...');
-                let recaptchaToken;
-                try {
-                    recaptchaToken = await getRecaptchaToken('diagnostico');
-                } catch (e) {
-                    console.error('[PAHE RUBÍ] reCAPTCHA error:', e);
-                    throw new Error('No se pudo verificar reCAPTCHA. Recarga la página e intenta de nuevo.');
-                }
+                    // ─── 1. reCAPTCHA v3 antes de gastar cuota de Gemini ───
+                    console.log('[PAHE RUBÍ] Solicitando token reCAPTCHA...');
+                    let recaptchaToken;
+                    try {
+                        recaptchaToken = await getRecaptchaToken('diagnostico');
+                    } catch (e) {
+                        console.error('[PAHE RUBÍ] reCAPTCHA error:', e);
+                        throw new Error('No se pudo verificar reCAPTCHA. Recarga la página e intenta de nuevo.');
+                    }
 
-                const verifyRes = await fetch('/.netlify/functions/verify-recaptcha', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ token: recaptchaToken })
-                });
-                const verifyData = await verifyRes.json();
-                console.log('[PAHE RUBÍ] reCAPTCHA verify result:', verifyData);
+                    const verifyRes = await fetch('/.netlify/functions/verify-recaptcha', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ token: recaptchaToken })
+                    });
+                    const verifyData = await verifyRes.json();
+                    console.log('[PAHE RUBÍ] reCAPTCHA verify result:', verifyData);
 
-                if (!verifyData.success) {
-                    throw new Error('Verificación reCAPTCHA fallida. ' + (verifyData.errors && verifyData.errors.length ? verifyData.errors.join(', ') : 'Intenta de nuevo.'));
-                }
-                if (verifyData.score !== undefined && verifyData.score < 0.5) {
-                    throw new Error('Puntuación de seguridad baja (' + verifyData.score + '). Intenta de nuevo o usa WhatsApp.');
-                }
+                    if (!verifyData.success) {
+                        throw new Error('Verificación reCAPTCHA fallida. ' + (verifyData.errors && verifyData.errors.length ? verifyData.errors.join(', ') : 'Intenta de nuevo.'));
+                    }
+                    if (verifyData.score !== undefined && verifyData.score < 0.5) {
+                        throw new Error('Puntuación de seguridad baja (' + verifyData.score + '). Intenta de nuevo o usa WhatsApp.');
+                    }
 
-                
+
                 } else {
                     console.log('[PAHE RUBÍ][DEV] Saltando reCAPTCHA (entorno local)');
                 }
@@ -2577,7 +2707,7 @@ REGLAS:
             setTheme(localStorage.getItem('theme') || 'light');
             tt.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
             if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderStep); else renderStep();
-        
+
             /* ===== RESET DE PRUEBAS — limpia storage con ?reset=1 ===== */
             try {
                 const urlParams = new URLSearchParams(window.location.search);
@@ -2586,9 +2716,9 @@ REGLAS:
                     sessionStorage.removeItem('pahe_rubi_plan');
                     console.log('[PAHE RUBÍ] pahe-rubi-reset: storage cleaned');
                 }
-            } catch (e) {}
+            } catch (e) { }
 
-})();
+        })();
     </script>
 </body>
 
