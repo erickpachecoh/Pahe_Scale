@@ -1,5 +1,0 @@
-# Staging privado: no indexar en buscadores
-/*
-  X-Robots-Tag: noindex, nofollow
-  X-Frame-Options: DENY
-  X-Content-Type-Options: nosniff

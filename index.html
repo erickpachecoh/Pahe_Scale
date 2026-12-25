@@ -2645,6 +2645,169 @@
         }
     </style>
     <!-- PAHE INDEX · FAQ PRICING PHILOSOPHY v1 -->
+    <style id="pahe-video-nfc-opt">
+        /* ===== PAHE · VIDEO NFC OPTIMIZE v1 ===== */
+        #nfcVideo {
+            width: 100%;
+            height: auto;
+            max-height: 85vh;
+            display: block;
+            background: #000;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        .nfc-video-inner {
+            max-width: 420px !important;
+            background: #000;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        /* Video modal: transición suave */
+        #nfcVideoModal {
+            transition: opacity .28s ease;
+        }
+        #nfcVideoModal.active {
+            opacity: 1;
+        }
+    </style>
+    <!-- PAHE · VIDEO NFC OPTIMIZE v1 -->
+    <style id="pahe-smooth-interactions-v1">
+        /* ===== PAHE · SMOOTH INTERACTIONS v1 ===== */
+        /* Scroll global suave */
+        html {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        /* Transiciones base smooth (no interfiere con específicas) */
+        a, button, .btn-glass, .marca-btn, .tb-btn, .mini-btn,
+        .sol-card, .flip-card, .shop-card, .quiz-opt, .quiz-chip,
+        .faq-item, .wc-card, .welcome-card {
+            transition-timing-function: cubic-bezier(.16, 1, .3, 1) !important;
+        }
+        /* GPU acceleration para elementos animados */
+        .flip-inner, .shop-card-inner, .welcome-card-inner,
+        .y2k-logo, .y2k-logo-hover, .y2k-logo-alt,
+        .y2k-bg-planet, .y2k-decor-planet, .y2k-decor-sticker,
+        .modal-content, .quiz-card {
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        /* Animaciones de modal más suaves */
+        .modal-overlay {
+            transition: opacity .28s cubic-bezier(.16, 1, .3, 1),
+                        visibility .28s cubic-bezier(.16, 1, .3, 1);
+        }
+        .modal-content {
+            transition: transform .32s cubic-bezier(.34, 1.56, .64, 1),
+                        opacity .28s cubic-bezier(.16, 1, .3, 1);
+        }
+        /* Scroll-margin para anchors (evita que el nav tape el título) */
+        section[id], div[id] {
+            scroll-margin-top: calc(var(--nav-h, 68px) + 24px);
+        }
+        /* Detener animaciones agresivas en móvil para mejor FPS */
+        @media(max-width: 768px) {
+            .y2k-bg-planet, .y2k-decor-planet, .y2k-decor-sticker {
+                animation-duration: 25s !important;
+            }
+            /* Reducir sombras que repintan en cada frame */
+            .marca-card, .sol-card, .flip-front, .flip-back {
+                filter: none !important;
+            }
+        }
+        /* Reduced motion: quitar transiciones y animaciones */
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        /* Optimizar imágenes: no repintar más de lo necesario */
+        img[loading="lazy"] {
+            content-visibility: auto;
+        }
+        /* Contenedores con content-visibility para debajo del fold */
+        .lupa-section, .y2k-about, .y2k-cats, .y2k-gallery, .y2k-testi,
+        .faq-section, .cta-images, .catalogo-section {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 700px;
+        }
+        /* Botones: activo rápido (feedback inmediato al tap) */
+        button:active, a:active, .btn-glass:active, .marca-btn:active {
+            transform: scale(.98) !important;
+            transition-duration: .08s !important;
+        }
+    </style>
+    <!-- PAHE · SMOOTH INTERACTIONS v1 -->
+    <style id="pahe-index-sol-card-link">
+        /* ===== PAHE INDEX · SERVICES WHATSAPP CTA v1 ===== */
+        .sol-card-link {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            position: relative;
+            transition: transform .32s cubic-bezier(.16, 1, .3, 1),
+                        box-shadow .32s cubic-bezier(.16, 1, .3, 1),
+                        filter .32s cubic-bezier(.16, 1, .3, 1);
+        }
+        .sol-card-link:hover {
+            transform: translateY(-5px) scale(1.02);
+            filter: drop-shadow(0 20px 44px rgba(104, 50, 227, .3)) !important;
+            box-shadow:
+                0 16px 40px rgba(9, 49, 141, .18),
+                inset 0 2px 0 rgba(255, 255, 255, .9);
+        }
+        .sol-card-link:active {
+            transform: scale(.98);
+            transition-duration: .08s;
+        }
+        .sol-card-link .sol-icon {
+            font-size: 2rem;
+            transition: transform .32s cubic-bezier(.34, 1.56, .64, 1);
+        }
+        .sol-card-link:hover .sol-icon {
+            transform: scale(1.15) rotate(-5deg);
+        }
+        .sol-cta {
+            display: block;
+            margin-top: 12px;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .4px;
+            text-transform: uppercase;
+            color: var(--accent, #09318D);
+            transition: color .25s, transform .3s cubic-bezier(.16, 1, .3, 1);
+            position: relative;
+        }
+        .sol-card-link:hover .sol-cta {
+            color: var(--blurple, #6832E3);
+            transform: translateX(4px);
+        }
+        .sol-cta::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: currentColor;
+            transition: width .35s cubic-bezier(.16, 1, .3, 1);
+        }
+        .sol-card-link:hover .sol-cta::after {
+            width: 100%;
+        }
+        @media(max-width: 640px) {
+            .sol-card-link:hover {
+                transform: translateY(-3px);
+            }
+        }
+    </style>
+    <!-- PAHE INDEX · SERVICES WHATSAPP CTA v1 -->
 </head>
 
 <body>
@@ -2733,7 +2896,7 @@
         <div class="topbar-inner">
             <a href="index.html" class="brand" aria-label="Pahe Scale — Inicio">
                 <div class="logo-slot">
-                    <img src="Pahe_Scale.png" alt="Pahe Scale"
+                    <img fetchpriority="high" src="Pahe_Scale-opt.webp" width="200" height="200" alt="Pahe Scale"
                         onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
                     <svg viewBox="0 0 40 40" aria-hidden="true" style="display:none">
                         <path d="M22 3 L8 22 L16 22 L11 37 L30 16 L20 16 L26 3 Z" fill="currentColor" />
@@ -2746,7 +2909,7 @@
                         class="tb-label">Inicio</span></a>
                 <a href="diagnostico.html" class="tb-btn tb-btn-red" aria-label="Diagnóstico" title="Diagnóstico"><span
                         class="tb-label">Diagnóstico</span></a>
-                <a href="tienda.html" class="tb-btn" aria-label="Alianza" title="Alianza"><span
+                <a href="alianzas-amatista.html" class="tb-btn" aria-label="Alianza" title="Alianza"><span
                         class="tb-label">Alianza</span></a>
                 <a href="https://www.instagram.com/pahe_scale_oficial" target="_blank" rel="noopener noreferrer"
                     class="tb-btn tb-btn-instagram" aria-label="Instagram" title="Instagram">
@@ -2770,7 +2933,7 @@
             <p>No vendemos paquetes rígidos. Diagnosticamos tu etapa, presupuesto y reto real. Diseñamos la web o landing page que tu negocio necesita para vender.</p>
             <div class="hero-actions">
                 <a href="diagnostico.html" class="btn-glass btn-primary">Iniciar diagnóstico</a>
-                <a href="tienda.html" class="btn-glass btn-blurple">Ver Alianza</a>
+                <a href="alianzas-amatista.html" class="btn-glass btn-blurple">Ver Alianza</a>
                 <a href="#nfc" class="btn-glass">Tu tarjeta NFC</a>
             </div>
         </div>
@@ -2888,36 +3051,41 @@
                     según tu nivel y presupuesto.</p>
             </div>
             <div class="solutions-grid">
-                <div class="sol-card">
+                <a href="https://wa.me/573052510684?text=Hola%20Pahe%2C%20me%20interesa%20crear%20o%20mejorar%20mi%20presencia%20en%20Google%20con%20SEO%20t%C3%A9cnico%20avanzado.%20%C2%BFMe%20orientan%3F" target="_blank" rel="noopener noreferrer" class="sol-card sol-card-link" aria-label="Cotizar Identidad + SEO en Google por WhatsApp">
                     <div class="sol-icon">🌐</div>
                     <h3>Identidad + SEO en Google</h3>
-                    <p>Marcas personales, restaurantes, emprendimientos y PyMEs. Aparece cuando te buscan.</p>
+                    <p>Tu marca aparece en Google cuando te buscan. SEO técnico, copy que convierte y Google Business verificado.</p>
                     <span class="chip">A convenir</span>
-                </div>
-                <div class="sol-card">
+                    <span class="sol-cta">Toca para cotizar →</span>
+                </a>
+                <a href="https://wa.me/573052510684?text=Hola%20Pahe%2C%20me%20gustar%C3%ADa%20hacer%20una%20pauta%20objetiva%20y%20sostenible%20para%20mi%20marca%20%28Google/Meta/WhatsApp%20Ads%29.%20%C2%BFMe%20ayudan%20con%20la%20estrategia%3F" target="_blank" rel="noopener noreferrer" class="sol-card sol-card-link" aria-label="Cotizar Pauta Objetiva · Ads por WhatsApp">
                     <div class="sol-icon">🎯</div>
                     <h3>Pauta Objetiva · Ads</h3>
-                    <p>Google Ads, Meta Ads, WhatsApp Ads. Cálculos reales, estrategia por marca.</p>
+                    <p>Google, Meta y WhatsApp Ads con cálculos reales. Sabemos cuánto invertir y cuánto esperar.</p>
                     <span class="chip">A convenir</span>
-                </div>
-                <div class="sol-card">
+                    <span class="sol-cta">Toca para cotizar →</span>
+                </a>
+                <a href="https://wa.me/573052510684?text=Hola%20Pahe%2C%20me%20interesa%20una%20tarjeta%20NFC%20%2B%20tarjeta%20web%20personalizada%20para%20mi%20marca.%20%C2%BFMe%20cotizan%3F" target="_blank" rel="noopener noreferrer" class="sol-card sol-card-link" aria-label="Cotizar Tarjeta NFC + Tarjeta Web por WhatsApp">
                     <div class="sol-icon">📇</div>
                     <h3>Tarjeta NFC + Tarjeta Web</h3>
-                    <p>Tarjetas NFC personalizadas con landing web. Eventos, ferias y networking.</p>
+                    <p>Tarjeta física + landing web personalizada. Networking que se recuerda. Entrega en 7 días.</p>
                     <span class="chip">A convenir</span>
-                </div>
-                <div class="sol-card">
+                    <span class="sol-cta">Toca para cotizar →</span>
+                </a>
+                <a href="https://wa.me/573052510684?text=Hola%20Pahe%2C%20quiero%20automatizar%20mi%20WhatsApp%20Business%20con%20atenci%C3%B3n%20h%C3%ADbrida%20%28bot%20%2B%20humano%29%20para%20vender%20m%C3%A1s.%20%C2%BFMe%20orientan%3F" target="_blank" rel="noopener noreferrer" class="sol-card sol-card-link" aria-label="Cotizar WhatsApp 24/7 por WhatsApp">
                     <div class="sol-icon">💬</div>
                     <h3>WhatsApp 24/7</h3>
-                    <p>Atención híbrida: bots que atienden y flujos que venden. Orientación para tu marca.</p>
+                    <p>Atención híbrida: bots que atienden 24/7 + humanos que cierran. Tu WhatsApp como canal de ventas.</p>
                     <span class="chip">A convenir</span>
-                </div>
-                <div class="sol-card">
+                    <span class="sol-cta">Toca para cotizar →</span>
+                </a>
+                <a href="https://wa.me/573052510684?text=Hola%20Pahe%2C%20me%20interesa%20aprender%20a%20crear%20mi%20web%20en%203%20clases%20con%20acompa%C3%B1amiento.%20%C2%BFMe%20dan%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener noreferrer" class="sol-card sol-card-link" aria-label="Cotizar Crea tu web en 3 clases por WhatsApp">
                     <div class="sol-icon">🎓</div>
                     <h3>Crea tu web en 3 clases</h3>
-                    <p>Aprende a construir tu landing sin depender de plataformas. Autonomía digital.</p>
+                    <p>Aprende a construir tu landing sin depender de plataformas. 3 clases + acompañamiento real.</p>
                     <span class="chip">A convenir</span>
-                </div>
+                    <span class="sol-cta">Toca para cotizar →</span>
+                </a>
             </div>
         </div>
     </section>
@@ -3121,7 +3289,7 @@
             <div class="catalogos-card">
                 <h2>Alianza por lo local: Emergente × Pahe Scale</h2>
                 <p>Una alianza que hace crecer lo hecho en Colombia. Damos visibilidad híbrida —presencial y digital— a marcas alternativas, slow fashion y emprendimientos locales.</p>
-                <a href="tienda.html" class="btn-glass btn-primary">Ver Alianza →</a>
+                <a href="alianzas-amatista.html" class="btn-glass btn-primary">Ver Alianza →</a>
             </div>
         </div>
     </section>
@@ -3364,11 +3532,11 @@
                 <p>Elige por dónde empezar.</p>
             </div>
             <div class="cta-images">
-                <a href="tienda.html" class="cta-image-card" aria-label="Ir a la tienda">
-                    <img src="img/tienda/Opcion-blurple.jpg" alt="Tienda Pahe Scale — ropa bordada y marcas locales">
+                <a href="alianzas-amatista.html" class="cta-image-card" aria-label="Ir a la tienda">
+                    <img src="img/tienda/Opcion-blurple.webp" alt="Tienda Pahe Scale — ropa bordada y marcas locales">
                 </a>
                 <a href="diagnostico.html" class="cta-image-card" aria-label="Ir al diagnóstico gratuito">
-                    <img src="img/tienda/Opcion-Rojo.jpg" alt="Diagnóstico gratuito Pahe Scale">
+                    <img src="img/tienda/Opcion-Rojo.webp" alt="Diagnóstico gratuito Pahe Scale">
                 </a>
             </div>
         </div>
@@ -3378,7 +3546,7 @@
         <div class="footer-links">
             <a href="index.html">Inicio</a>
             <a href="diagnostico.html" class="red">Diagnóstico gratis</a>
-            <a href="tienda.html">Alianza</a>
+            <a href="alianzas-amatista.html">Alianza</a>
             <a href="https://wa.me/573052510684" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <a href="https://www.instagram.com/pahe_scale_oficial" target="_blank" rel="noopener noreferrer"
                 class="instagram-link" aria-label="Instagram de Pahe Scale" title="Instagram">
@@ -3424,7 +3592,7 @@
                             <p class="wc-back-text">¿Listo para que te orientemos? Haz el diagnóstico o explora la
                                 tienda.</p>
                             <a href="diagnostico.html" class="wc-cta wc-cta-red">Iniciar diagnóstico →</a>
-                            <a href="tienda.html" class="wc-cta wc-cta-blurple">Ir a la tienda →</a>
+                            <a href="alianzas-amatista.html" class="wc-cta wc-cta-blurple">Ir a la tienda →</a>
                             <button type="button" class="wc-cta wc-cta-ghost" data-action="flip-back-blue">←
                                 Volver</button>
                         </div>
@@ -3458,7 +3626,7 @@
                                     Emergente Feria. Apoya lo hecho en Colombia.</p>
                             </div>
                             <div class="wc-bottom">
-                                <a href="tienda.html" class="wc-cta wc-cta-blurple">Conocer la alianza →</a>
+                                <a href="alianzas-amatista.html" class="wc-cta wc-cta-blurple">Conocer la alianza →</a>
                                 <div class="wc-mini"><span>🤝 Vitrina híbrida</span></div>
                             </div>
                         </div>
@@ -3467,7 +3635,7 @@
                             <h2 class="wc-back-title">Una alianza, muchas marcas</h2>
                             <p class="wc-back-text">Ropa bordada propia + marcas locales de La Emergente Feria. Elige tu
                                 catálogo y apoya lo hecho en Colombia.</p>
-                            <a href="tienda.html" class="wc-cta wc-cta-blurple">Conocer la alianza →</a>
+                            <a href="alianzas-amatista.html" class="wc-cta wc-cta-blurple">Conocer la alianza →</a>
                             <button type="button" class="wc-cta wc-cta-ghost" data-action="flip-back-blurple">←
                                 Volver</button>
                         </div>
@@ -3481,7 +3649,7 @@
     <div id="nfcVideoModal" role="dialog" aria-modal="true" aria-label="Video tarjeta NFC">
         <div class="nfc-video-inner">
             <button type="button" class="nfc-video-close" id="nfcVideoClose" aria-label="Cerrar video">✕</button>
-            <video id="nfcVideo" controls playsinline preload="metadata">
+            <video id="nfcVideo" controls playsinline preload="none" disableRemotePlayback style="background:#000" poster="img/tienda/NFC-poster.jpg">
                 <source src="img/tienda/NFC.mp4" type="video/mp4">
                 Tu navegador no soporta video HTML5.
             </video>
@@ -3604,6 +3772,10 @@
                 let openedByEnd = false;
 
                 function openVideoModal() {
+    if (video.readyState === 0 && typeof video.load === 'function') {
+        video.load();
+    }
+    
                     modal.classList.add('active');
                     document.body.style.overflow = 'hidden';
                     openedByEnd = false;

@@ -58,7 +58,7 @@
 {"@type":"Question","name":"¿Los bordados se destiñen con el lavado?","acceptedAnswer":{"@type":"Answer","text":"No. Usamos hilo de poliéster resistente y bordado industrial de alta densidad. Recomendamos lavar a mano o en ciclo suave, con agua fría, del revés, y secar a la sombra."}},
 {"@type":"Question","name":"¿Puedo ver la colección de ropa para personas de Pahe Scale?","acceptedAnswer":{"@type":"Answer","text":"Sí. Pahe Scale tiene su colección para personas con gorras, hoodies, camisetas, medias y tote bags bordadas. Visita tienda-pahe.html para ver los 4 diseños y tallas disponibles."}}
 ]},
-{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://pahescale.com/"},{"@type":"ListItem","position":2,"name":"Tienda","item":"https://pahescale.com/tienda.html"},{"@type":"ListItem","position":3,"name":"Mascotas","item":"https://pahescale.com/tienda-mascotas.html"}]}
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://pahescale.com/"},{"@type":"ListItem","position":2,"name":"Tienda","item":"https://pahescale.com/alianzas-amatista.html"},{"@type":"ListItem","position":3,"name":"Mascotas","item":"https://pahescale.com/tienda-mascotas.html"}]}
 ]}
 </script>
     <style>
@@ -1878,6 +1878,77 @@
             contain-intrinsic-size: auto 800px;
         }
     </style>
+    <style id="pahe-smooth-interactions-v1">
+        /* ===== PAHE · SMOOTH INTERACTIONS v1 ===== */
+        /* Scroll global suave */
+        html {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        /* Transiciones base smooth (no interfiere con específicas) */
+        a, button, .btn-glass, .marca-btn, .tb-btn, .mini-btn,
+        .sol-card, .flip-card, .shop-card, .quiz-opt, .quiz-chip,
+        .faq-item, .wc-card, .welcome-card {
+            transition-timing-function: cubic-bezier(.16, 1, .3, 1) !important;
+        }
+        /* GPU acceleration para elementos animados */
+        .flip-inner, .shop-card-inner, .welcome-card-inner,
+        .y2k-logo, .y2k-logo-hover, .y2k-logo-alt,
+        .y2k-bg-planet, .y2k-decor-planet, .y2k-decor-sticker,
+        .modal-content, .quiz-card {
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        /* Animaciones de modal más suaves */
+        .modal-overlay {
+            transition: opacity .28s cubic-bezier(.16, 1, .3, 1),
+                        visibility .28s cubic-bezier(.16, 1, .3, 1);
+        }
+        .modal-content {
+            transition: transform .32s cubic-bezier(.34, 1.56, .64, 1),
+                        opacity .28s cubic-bezier(.16, 1, .3, 1);
+        }
+        /* Scroll-margin para anchors (evita que el nav tape el título) */
+        section[id], div[id] {
+            scroll-margin-top: calc(var(--nav-h, 68px) + 24px);
+        }
+        /* Detener animaciones agresivas en móvil para mejor FPS */
+        @media(max-width: 768px) {
+            .y2k-bg-planet, .y2k-decor-planet, .y2k-decor-sticker {
+                animation-duration: 25s !important;
+            }
+            /* Reducir sombras que repintan en cada frame */
+            .marca-card, .sol-card, .flip-front, .flip-back {
+                filter: none !important;
+            }
+        }
+        /* Reduced motion: quitar transiciones y animaciones */
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        /* Optimizar imágenes: no repintar más de lo necesario */
+        img[loading="lazy"] {
+            content-visibility: auto;
+        }
+        /* Contenedores con content-visibility para debajo del fold */
+        .lupa-section, .y2k-about, .y2k-cats, .y2k-gallery, .y2k-testi,
+        .faq-section, .cta-images, .catalogo-section {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 700px;
+        }
+        /* Botones: activo rápido (feedback inmediato al tap) */
+        button:active, a:active, .btn-glass:active, .marca-btn:active {
+            transform: scale(.98) !important;
+            transition-duration: .08s !important;
+        }
+    </style>
+    <!-- PAHE · SMOOTH INTERACTIONS v1 -->
 </head>
 
 <body>
@@ -1943,7 +2014,7 @@
                 <a href="index.html" class="tb-btn" aria-label="Inicio" title="Inicio">Inicio</a>
                 <a href="diagnostico.html" class="tb-btn tb-btn-red" aria-label="Diagnóstico"
                     title="Diagnóstico">Diagnóstico</a>
-                <a href="tienda.html" class="tb-btn" aria-label="Alianza" title="Alianza">Alianza</a>
+                <a href="alianzas-amatista.html" class="tb-btn" aria-label="Alianza" title="Alianza">Alianza</a>
                 <a href="https://www.instagram.com/pahe_scale_oficial" target="_blank" rel="noopener noreferrer"
                     class="tb-btn tb-btn-instagram" aria-label="Instagram" title="Instagram">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -2083,7 +2154,7 @@
     <footer class="footer">
         <div class="footer-links">
             <a href="index.html">Inicio</a>
-            <a href="tienda.html">Alianza</a>
+            <a href="alianzas-amatista.html">Alianza</a>
             <a href="tienda-pahe.html">Personas</a>
             <a href="catalogo-emergente.html">La Emergente</a>
             <a href="diagnostico.html" class="red">Diagnóstico gratis</a>
