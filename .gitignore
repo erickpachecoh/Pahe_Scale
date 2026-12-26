@@ -16,4 +16,11 @@ Thumbs.db
 
 # Variables de entorno locales
 .env
-.env.local
+.env.local*.bak
+*.bak.*
+_png_originals/
+_webp_originals/
+_disabled_edge/
+_disabled_functions/
+_optimized/
+.magick_path

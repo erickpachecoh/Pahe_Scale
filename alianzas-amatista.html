@@ -17,8 +17,8 @@
     <link rel="canonical" href="https://pahescale.com/alianzas-amatista.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap"></noscript>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pahe Scale">
     <meta property="og:title" content="Alianza comercial con marcas locales | Pahe Scale">
@@ -1964,6 +1964,127 @@
             transition: transform .08s !important;
         }
     </style>
+    <style id="pahe-alianza-single-css">
+        /* ===== ALIANZA SINGLE (sin flip) ===== */
+        .alianza-single {
+            max-width: 760px;
+            margin: 24px auto 48px;
+            padding: 0 16px;
+        }
+        .alianza-single-card {
+            background: rgba(250,248,252,.78);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 16px 44px rgba(45,24,84,.14);
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+        @media(min-width:760px) {
+            .alianza-single-card { grid-template-columns: 1fr 1fr; }
+        }
+        .alianza-single-img {
+            background: #0b0b14;
+            aspect-ratio: 3/2;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .alianza-single-img img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .alianza-single-body {
+            padding: 28px 26px;
+            display: flex; flex-direction: column; gap: 10px;
+            justify-content: center;
+        }
+        .alianza-single-body .shop-title { font-size: 1.7rem; margin: 4px 0; }
+        .alianza-single-body .shop-desc { margin: 0 0 8px; }
+        .alianza-cta-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 8px; padding: 14px 22px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: .4px;
+            min-height: 50px; border-radius: 12px;
+            pointer-events: auto !important; cursor: pointer !important;
+        }
+    </style>
+    <style id="pahe-seo-100-round2">
+        /* ===== SEO 100 round 2: fuentes + tap targets ===== */
+        /* Mínimo 12px en badges/tags/chips */
+        .shop-tag, .chip, .hero-badge, .wc-badge, .plan-badge,
+        .alianza-cta-eyebrow, .alianza-who-eyebrow, .alianza-who-icon,
+        .y2k-eyebrow, .y2k-hud-chip {
+            font-size: .75rem !important;
+        }
+        .alianza-who-card p, .y2k-p, .hero p, .shop-desc {
+            font-size: .85rem !important;
+        }
+        .faq-answer { font-size: .85rem !important; }
+
+        /* Tap targets ≥44px */
+        .faq-item summary {
+            min-height: 48px !important;
+            padding: 14px 18px !important;
+            align-items: center;
+        }
+        .faq-icon {
+            min-width: 32px !important; min-height: 32px !important;
+            font-size: 1.1rem !important;
+        }
+        .footer-links a {
+            min-height: 44px !important;
+            padding: 12px 16px !important;
+        }
+        .tb-btn {
+            min-height: 44px !important;
+            min-width: 44px !important;
+        }
+        .tb-btn-instagram {
+            min-width: 44px !important; min-height: 44px !important;
+        }
+        .theme-tgl {
+            min-width: 44px !important; min-height: 44px !important;
+        }
+        .btn-glass {
+            min-height: 48px !important;
+        }
+        .alianza-cta-btn {
+            min-height: 52px !important;
+        }
+        .mini-btn {
+            min-height: 44px !important;
+            padding: 10px 16px !important;
+        }
+        .quiz-btn, .quiz-opt {
+            min-height: 52px !important;
+        }
+        .quiz-chip {
+            min-height: 44px !important;
+            padding: 10px 14px !important;
+        }
+
+        /* Móvil: refuerzo tap targets */
+        @media(max-width: 820px) {
+            .tb-btn { font-size: .78rem !important; padding: 10px 12px !important; }
+            .tb-label { font-size: .78rem !important; display: inline !important; }
+        }
+        @media(max-width: 560px) {
+            .tb-btn { font-size: .78rem !important; padding: 8px 10px !important; }
+        }
+        @media(max-width: 420px) {
+            .tb-btn { font-size: .75rem !important; padding: 7px 9px !important; }
+            .tb-btn-instagram svg { width: 18px !important; height: 18px !important; }
+        }
+    </style>
+
+    <link rel="preload" as="image" href="img/emergente/emergente.webp" fetchpriority="high">
+    <style id="pahe-tap-targets-fix">
+        .footer-links a { min-height: 44px !important; padding: 12px 16px !important; }
+        .faq-item summary { min-height: 48px !important; padding: 14px 18px !important; }
+        .faq-icon { min-width: 32px !important; min-height: 32px !important; }
+        .tb-btn { min-height: 44px !important; min-width: 44px !important; }
+        .theme-tgl { min-width: 44px !important; min-height: 44px !important; }
+    </style>
 </head>
 
 <body>
@@ -2024,7 +2145,7 @@
         <div class="topbar-inner">
             <a href="index.html" class="brand" aria-label="Pahe Scale — Inicio">
                 <div class="logo-slot">
-                    <img src="Pahe_Scale.png" alt="Pahe Scale"
+                    <img width="200" height="200" src="Pahe_Scale.png" alt="Pahe Scale"
                         onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
                     <svg viewBox="0 0 40 40" aria-hidden="true" style="display:none">
                         <path d="M22 3 L8 22 L16 22 L11 37 L30 16 L20 16 L26 3 Z" fill="currentColor" />
@@ -2063,43 +2184,21 @@
         </div>
     </section>
 
-    <main class="shop-grid">
-
-        <div class="shop-card" id="cardEmergente">
-            <div class="shop-card-inner">
-                <div class="shop-face shop-face-front">
-                    <div class="shop-img-wrap"
-                        style="background:linear-gradient(135deg,rgba(174,158,205,.8),rgba(45,24,84,.4))">
-                        <img src="Emergente_Catalogo.png"
-                            alt="la alianza activa La Emergente Feria — alianza por el talento local colombiano"
-                            onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-                        <span class="fallback" style="display:none">🌱</span>
-                    </div>
-                    <span class="shop-tag shop-tag-emergente">Alianza activa</span>
-                    <h2 class="shop-title">Emergente × Pahe Scale</h2>
-                    <p class="shop-desc">Una alianza por el talento local. Damos visibilidad híbrida —presencial y
-                        digital— a marcas alternativas, slow fashion y emprendimientos que merecen crecer.</p>
-                    <button type="button" class="btn-glass btn-primary" data-flip>Conocer la alianza</button>
-                </div>
-                <div class="shop-face shop-face-back">
-                    <h2 class="back-title">Una vitrina digital para lo hecho en Colombia.</h2>
-                    <p class="back-text">
-                        <strong>No es solo un catálogo.</strong>
-                        Es una apuesta real por las marcas que están empezando: slow fashion, arte, música y accesorios
-                        hechos con identidad local.
-                        <em>la alianza activa La Emergente Feria es un espacio gratuito, sin comisiones, sin
-                            intermediarios.
-                            Cada pedido llega directo al WhatsApp de cada marca. Cada venta es 100% para ellas. Ellas
-                            crecen, nosotros aprendemos, y lo hecho en Colombia gana visibilidad.</em>
-                    </p>
-                    <button type="button" class="btn-glass btn-primary" data-navigate="Laemergenteferia.html">Ver
-                        alianza</button>
-                    <button type="button" class="btn-glass btn-ghost" data-flip>Volver</button>
-                </div>
-            </div>
-        </div>
-
-    </main>
+    <main class="alianza-single">
+  <div class="alianza-single-card">
+    <div class="alianza-single-img">
+      <img fetchpriority="high" src="img/emergente/emergente.webp" alt="La Emergente Feria — feria de diseño independiente en Bogotá" width="900" height="600">
+    </div>
+    <div class="alianza-single-body">
+      <span class="shop-tag shop-tag-emergente">Alianza activa</span>
+      <h2 class="shop-title">Emergente × Pahe Scale</h2>
+      <p class="shop-desc">Vitrina digital gratuita para marcas locales: slow fashion, arte, diseño, gastronomía y mascotas. Cada venta llega directa al WhatsApp de cada marca, sin comisiones.</p>
+      <a href="Laemergenteferia.html" class="btn-glass btn-primary alianza-cta-btn" style="text-decoration:none;">Ver alianza →</a>
+    </div>
+  </div>
+  <!-- compatibilidad JS antiguo -->
+  <div id="cardEmergente" hidden></div>
+</main>
 
 
     <div class="alianza-example-caption">
@@ -2274,7 +2373,7 @@
             setTheme(localStorage.getItem('theme') || 'light');
             tt.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
             document.getElementById('year').textContent = new Date().getFullYear();
-            const card = document.getElementById('cardEmergente');
+            const card = document.getElementById('cardEmergente'); /* hidden stub */ /* hidden stub */
             document.querySelectorAll('[data-flip]').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); card.classList.toggle('flipped'); }));
             card.addEventListener('click', (e) => { if (e.target.closest('a,button')) return; card.classList.toggle('flipped'); });
         })();
